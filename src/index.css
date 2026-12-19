@@ -1,7 +1,22 @@
 @import "tailwindcss";
-html { scroll-behavior: smooth; background: #060913; }
-body { margin: 0; background: #060913; color: #F8FAFC; font-family: Inter, "Plus Jakarta Sans", system-ui, sans-serif; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+@theme inline {
+  --color-surface: var(--surface); --color-fg: var(--fg); --color-soft: var(--soft);
+  --color-muted: var(--muted); --color-line: var(--line);
+}
+:root { --bg:#060913; --surface:#0C1222; --fg:#F8FAFC; --soft:#CBD5E1; --muted:#94A3B8; --line:rgba(255,255,255,.1);
+  --sky:linear-gradient(180deg,#060913 0%,#0b2a3a 70%,#0f3a4a 100%); --m1:#0f2a3d; --m2:#0a1c2c; --m3:#04080f; color-scheme: dark; }
+:root[data-theme="light"] { --bg:#F8FAFC; --surface:#FFFFFF; --fg:#0B1220; --soft:#334155; --muted:#64748B; --line:rgba(15,23,42,.12);
+  --sky:linear-gradient(180deg,#dbeafe 0%,#eff6ff 70%,#f8fafc 100%); --m1:#9dbde6; --m2:#6c93cc; --m3:#1e3a5f; color-scheme: light; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: Inter, "Plus Jakarta Sans", system-ui, sans-serif; transition: background-color .3s, color .3s; }
+[class*="bg-blue-600"] { color: #fff; }
+:root[data-theme="light"] .text-blue-300, :root[data-theme="light"] .text-blue-400 { color: #1d4ed8; }
+:root[data-theme="light"] .text-amber-400 { color: #b45309; }
+select, textarea { border: 1px solid var(--line); }
 :focus-visible { outline: 2px solid #3B82F6; outline-offset: 3px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: no-preference) { html:not(.lenis) { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 @keyframes shimmer { from { background-position: 200% 0 } to { background-position: -200% 0 } }
-.skeleton { background: linear-gradient(90deg,#0C1222 25%,#16203a 50%,#0C1222 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+.skeleton { background: linear-gradient(90deg,var(--surface) 25%,var(--line) 50%,var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }

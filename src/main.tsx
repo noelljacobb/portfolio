@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 import App from './App'
 import './index.css'
+import { initTheme } from './components/ThemeToggle'
+
+initTheme()
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

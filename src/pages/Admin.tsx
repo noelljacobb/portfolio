@@ -41,7 +41,7 @@ export default function Admin() {
     if (!error) reload()
   }
 
-  const input = 'mt-1 w-full rounded-md bg-[#0C1222] p-2 text-white'
+  const input = 'mt-1 w-full rounded-md bg-surface p-2 text-fg'
   return (
     <main className="mx-auto max-w-xl px-6 py-16">
       <Link to="/" className="text-sm text-blue-400 hover:underline">← {t('home')}</Link>
@@ -54,14 +54,14 @@ export default function Admin() {
       )}
       {supabase && email && (
         <div className="mt-6 space-y-5">
-          <p className="text-sm text-slate-400">{email}</p>
+          <p className="text-sm text-muted">{email}</p>
           <label className="flex items-center gap-3"><input type="checkbox" checked={maint} onChange={(e) => setMaint(e.target.checked)} className="h-5 w-5" />{t('maintMode')}</label>
           <label className="block text-sm">{t('msgEn')}<textarea maxLength={500} value={msgEn} onChange={(e) => setMsgEn(e.target.value)} className={input} /></label>
           <label className="block text-sm">{t('msgId')}<textarea maxLength={500} value={msgId} onChange={(e) => setMsgId(e.target.value)} className={input} /></label>
           <div className="flex items-center gap-4">
             <button onClick={save} className="rounded-full bg-blue-600 px-6 py-3 font-medium hover:bg-blue-500">{t('save')}</button>
-            <button onClick={() => void supabase?.auth.signOut()} className="text-slate-300 underline">{t('signOut')}</button>
-            <span className="text-sm text-slate-400" role="status">{status}</span>
+            <button onClick={() => void supabase?.auth.signOut()} className="text-soft underline">{t('signOut')}</button>
+            <span className="text-sm text-muted" role="status">{status}</span>
           </div>
         </div>
       )}

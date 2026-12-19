@@ -9,7 +9,7 @@ import { NotFound } from './Status'
 // Render teks polos secara aman: React meng-escape semua; tidak ada HTML mentah.
 function Body({ text }: { text: string }) {
   return (
-    <div className="space-y-4 text-slate-300 leading-relaxed">
+    <div className="space-y-4 text-soft leading-relaxed">
       {text.split(/\n\s*\n/).map((block, i) => {
         const lines = block.split('\n')
         if (lines.every((l) => l.startsWith('- ')))
@@ -49,16 +49,16 @@ export default function EventDetail() {
     <main className="mx-auto max-w-3xl px-6 py-16">
       <div className="flex items-center justify-between text-sm">
         <Link to="/" className="text-blue-400 hover:underline">{t('back')}</Link>
-        <button onClick={copy} className="flex items-center gap-1.5 text-slate-300 hover:text-white">
+        <button onClick={copy} className="flex items-center gap-1.5 text-soft hover:text-fg">
           {copied ? <Check size={16} /> : <Copy size={16} />}{copied ? t('copied') : t('copy')}
         </button>
       </div>
       <h1 className="mt-8 text-4xl font-bold leading-tight">{ev.title} — {ev.role}</h1>
-      <p className="mt-3 text-slate-400">{ev.summary[lang]}</p>
-      <div className="mt-8 aspect-video rounded-xl bg-gradient-to-br from-blue-900 to-[#0C1222]" role="img" aria-label={ev.title} />
+      <p className="mt-3 text-muted">{ev.summary[lang]}</p>
+      <div className="mt-8 aspect-video rounded-xl bg-gradient-to-br from-blue-500/30 to-surface" role="img" aria-label={ev.title} />
       <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-3">
         {meta.filter(([, v]) => v).map(([k, v]) => (
-          <div key={k}><dt className="text-slate-400">{k}</dt><dd className="font-medium">{v}</dd></div>
+          <div key={k}><dt className="text-muted">{k}</dt><dd className="font-medium">{v}</dd></div>
         ))}
       </dl>
       <div className="mt-10"><Body text={ev.body[lang]} /></div>
