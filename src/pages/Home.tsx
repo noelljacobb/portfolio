@@ -12,7 +12,7 @@ import { fmtDate } from '../lib/format'
 import { Cat, Level, profile, socials } from '../data/seedData'
 import { isSafeUrl } from '../lib/supabase'
 
-type CatFilter = 'All' | 'MCMod' | 'Committee'
+type CatFilter = 'All' | 'MCMod' | 'Committee' | 'Work'
 const levels: ('All' | Level)[] = ['All', 'International', 'National', 'Regional', 'Campus']
 
 gsap.registerPlugin(ScrollTrigger)
@@ -33,7 +33,7 @@ export default function Home() {
 
   const root = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState('home')
-  useEffect(() => { document.title = `${profile.name} — ${profile.roles}` }, [])
+  useEffect(() => { document.title = `${profile.name} — Portfolio` }, [])
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) }), { rootMargin: '-45% 0px -50% 0px' })
     ;['home', 'about', 'portfolio', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el) })
@@ -61,7 +61,7 @@ export default function Home() {
   }, [])
 
   const list = useMemo(() => sortEvents(events.filter((e) => {
-    const okTab = tab === 'All' || (tab === 'Committee' ? e.category === 'Committee' : e.category !== 'Committee')
+    const okTab = tab === 'All' || (tab === 'Committee' ? e.category === 'Committee' : tab === 'Work' ? e.category === 'Project' : e.category === 'MC' || e.category === 'Moderator')
     return okTab && (lvl === 'All' || e.level === lvl)
   }), order), [events, tab, lvl, order])
 
@@ -69,7 +69,7 @@ export default function Home() {
   const stats = [
     [events.length, t('statTotal')], [count('MC'), t('statMC')], [count('Moderator'), t('statMod')], [count('Committee'), t('statCom')],
   ] as const
-  const tabs: [CatFilter, string][] = [['All', t('all')], ['MCMod', t('mcMod')], ['Committee', t('committee')]]
+  const tabs: [CatFilter, string][] = [['All', t('all')], ['MCMod', t('mcMod')], ['Committee', t('committee')], ...(events.some((e) => e.category === 'Project') ? [['Work', t('work')] as [CatFilter, string]] : [])]
   const visibleSocials = socials.filter((s) => s.visible && isSafeUrl(s.url))
 
   return (
@@ -88,26 +88,33 @@ export default function Home() {
         <ThemeToggle />
       </nav>
 
-      <section id="home" className="relative h-[100svh] min-h-[560px] overflow-hidden">
+      <section id="home" className="relative h-[100svh] min-h-[600px] overflow-hidden">
         <div className="p-bg absolute inset-x-0 -top-[10%] h-[120%]" style={{ background: 'var(--sky)' }}>
           <svg className="absolute bottom-0 h-[55%] w-full" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 500V300L180 180 340 290 560 120 780 280 980 160 1200 300 1440 200V500Z" fill="var(--m1)" />
             <path d="M0 500V380L220 270 460 380 700 250 940 380 1180 290 1440 390V500Z" fill="var(--m2)" />
           </svg>
         </div>
-        <div className="p-text absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-          <h1 className="text-[clamp(2.5rem,10vw,8rem)] font-extrabold leading-[0.95] tracking-tight">WELCOME TO MY<br />PORTFOLIO</h1>
-          <p className="mt-6 text-muted">{profile.roles}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="p-text absolute inset-x-0 top-[17%] px-6 text-center">
+          <p className="text-sm text-muted md:text-base">{profile.roles}</p>
+          <h1 className="mt-3 text-[clamp(2.4rem,8.5vw,7rem)] font-extrabold leading-[0.95] tracking-tight">NOEL JACOB<br />OTTLEY</h1>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 flex justify-center">
+          <img src={`${import.meta.env.BASE_URL}img/noel-hero.webp`} width={679} height={1400} fetchPriority="high"
+            alt="Noel Jacob Ottley in a dark suit holding a program booklet" className="p-photo h-[68svh] w-auto max-w-none drop-shadow-2xl md:h-[78svh]" />
+        </div>
+        <svg className="p-fg pointer-events-none absolute bottom-0 h-[16%] w-full" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d={`M0 200V150 ${trees} V200Z`} fill="var(--m3)" />
+        </svg>
+        <div className="absolute inset-x-0 bottom-6 z-10 flex flex-col items-center gap-4 px-6 text-center md:bottom-14 md:left-12 md:right-auto md:max-w-xs md:items-start md:text-left">
+          <p className="hidden text-soft md:block">{t('heroLine')}</p>
+          <div className="flex flex-wrap justify-center gap-3">
             <motion.button whileTap={{ scale: 0.96 }} transition={{ type: 'spring', stiffness: 500, damping: 30 }}
               onClick={() => go('contact')} className="rounded-full bg-blue-600 px-6 py-3 font-medium hover:bg-blue-500">{t('book')}</motion.button>
             <motion.button whileTap={{ scale: 0.96 }} transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-              onClick={() => go('portfolio')} className="rounded-full border border-fg/20 px-6 py-3 hover:bg-fg/5">{t('explore')}</motion.button>
+              onClick={() => go('portfolio')} className="hidden rounded-full border border-fg/20 bg-surface/50 px-6 py-3 backdrop-blur-sm hover:bg-fg/5 sm:block">{t('explore')}</motion.button>
           </div>
         </div>
-        <svg className="p-fg absolute bottom-0 h-[22%] w-full" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
-          <path d={`M0 200V150 ${trees} V200Z`} fill="var(--m3)" />
-        </svg>
       </section>
 
       <section id="about" className="mx-auto max-w-5xl px-6 py-24">
@@ -118,7 +125,7 @@ export default function Home() {
             <p className="text-4xl font-bold text-blue-400">{profile.name}</p>
             <button onClick={() => go('contact')} className="mt-6 rounded-full bg-blue-600 px-5 py-2.5 hover:bg-blue-500">{t('getInTouch')}</button>
           </div>
-          <div className="mx-auto grid h-56 w-56 place-items-center rounded-full bg-surface text-6xl font-bold text-blue-400 ring-1 ring-blue-500/40" role="img" aria-label="Portrait placeholder">N</div>
+          <img src={`${import.meta.env.BASE_URL}img/noel-about.webp`} width={890} height={1100} loading="lazy" alt="Noel Jacob Ottley wearing a Best Talent sash" className="mx-auto aspect-[4/5] w-56 rounded-2xl object-cover object-top ring-1 ring-blue-500/30 md:w-full md:max-w-xs" />
           <div>
             <p className="text-soft leading-relaxed">{t('bio')}</p>
             <button onClick={() => go('portfolio')} className="mt-6 text-blue-400 underline underline-offset-4">{t('viewPortfolio')}</button>
@@ -142,14 +149,22 @@ export default function Home() {
               </button>
             ))}
           </div>
-          <label className="text-sm text-muted">{t('level')}{' '}
-            <select value={lvl} onChange={(e) => setLvl(e.target.value as 'All' | Level)} className="rounded-md bg-surface px-2 py-1 text-fg">
-              {levels.map((l) => <option key={l} value={l}>{l === 'All' ? t('all') : l}</option>)}
-            </select>
-          </label>
-          <select aria-label="Sort" value={order} onChange={(e) => setOrder(e.target.value as 'desc' | 'asc')} className="rounded-md bg-surface px-2 py-1 text-sm text-fg">
-            <option value="desc">{t('newest')}</option><option value="asc">{t('oldest')}</option>
-          </select>
+          <div className="flex gap-4 text-sm" role="tablist" aria-label={t('level')}>
+            {levels.map((l) => (
+              <button key={l} role="tab" aria-selected={lvl === l} onClick={() => setLvl(l)} className="relative py-1.5">
+                {lvl === l && <motion.span layoutId="lvl-underline" className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-blue-500" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
+                <span className={lvl === l ? 'text-fg' : 'text-muted hover:text-soft'}>{l === 'All' ? t('all') : l}</span>
+              </button>
+            ))}
+          </div>
+          <div className="flex rounded-full bg-fg/5 p-1 text-sm" role="group" aria-label="Sort">
+            {(['desc', 'asc'] as const).map((o) => (
+              <button key={o} onClick={() => setOrder(o)} aria-pressed={order === o} className="relative rounded-full px-3 py-1">
+                {order === o && <motion.span layoutId="sort-pill" className="absolute inset-0 rounded-full bg-blue-600" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
+                <span className={'relative ' + (order === o ? 'text-white' : 'text-muted')}>{o === 'desc' ? t('newest') : t('oldest')}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

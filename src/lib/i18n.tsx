@@ -4,7 +4,7 @@ export type Lang = 'en' | 'id'
 
 const en = {
   home: 'Home', about: 'About', portfolio: 'Portfolio', contact: 'Contact',
-  book: 'Book / Inquire', explore: 'Explore Portfolio', aboutTitle: 'About Me', hi: "Hi, I'm",
+  book: 'Book / Inquire', heroLine: 'I keep the room on time and the energy right.', work: 'Projects & Work', explore: 'Explore Portfolio', aboutTitle: 'About Me', hi: "Hi, I'm",
   bio: 'I host stages, moderate conversations, and organize events from Semarang. I keep the room on time and the energy right.',
   getInTouch: 'Get in Touch', viewPortfolio: 'View Portfolio',
   statTotal: 'Total Projects & Events', statMC: 'MC Engagements', statMod: 'Moderator Sessions', statCom: 'Committee Roles',
@@ -22,7 +22,7 @@ const en = {
 }
 const id: Record<keyof typeof en, string> = {
   home: 'Beranda', about: 'Tentang', portfolio: 'Portofolio', contact: 'Kontak',
-  book: 'Pesan / Tanya', explore: 'Lihat Portofolio', aboutTitle: 'Tentang Saya', hi: 'Halo, saya',
+  book: 'Pesan / Tanya', heroLine: 'Saya jaga acara tetap tepat waktu dan energinya pas.', work: 'Proyek & Pekerjaan', explore: 'Lihat Portofolio', aboutTitle: 'Tentang Saya', hi: 'Halo, saya',
   bio: 'Saya memandu panggung, memoderatori diskusi, dan menyelenggarakan acara dari Semarang. Saya jaga acara tetap tepat waktu dan energinya pas.',
   getInTouch: 'Hubungi Saya', viewPortfolio: 'Lihat Portofolio',
   statTotal: 'Total Proyek & Acara', statMC: 'Tugas MC', statMod: 'Sesi Moderator', statCom: 'Peran Panitia',

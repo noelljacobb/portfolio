@@ -9,7 +9,7 @@ export function initTheme() {
   let t: Theme = 'dark'
   try {
     const s = localStorage.getItem('theme')
-    t = s === 'light' || s === 'dark' ? s : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+    t = s === 'light' ? 'light' : 'dark'
   } catch { /* abaikan */ }
   apply(t)
 }

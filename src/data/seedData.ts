@@ -1,4 +1,4 @@
-export type Cat = 'MC' | 'Moderator' | 'Committee'
+export type Cat = 'MC' | 'Moderator' | 'Committee' | 'Project'
 export type Level = 'International' | 'National' | 'Regional' | 'Campus'
 export interface EventItem {
   slug: string; title: string; role: string; category: Cat; level: Level

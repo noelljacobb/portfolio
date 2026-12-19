@@ -13,7 +13,7 @@ create table if not exists public.events (
   slug text unique not null,
   title text not null,
   role text not null,
-  category text not null check (category in ('MC','Moderator','Committee')),
+  category text not null check (category in ('MC','Moderator','Committee','Project')),
   level text not null check (level in ('International','National','Regional','Campus')),
   event_date date not null,
   end_date date,
@@ -44,3 +44,7 @@ create policy "admin write events" on public.events
   for all to authenticated
   using ((auth.jwt() ->> 'email') = 'noelljacobb@gmail.com')
   with check ((auth.jwt() ->> 'email') = 'noelljacobb@gmail.com');
+
+-- Fase 2: izinkan kategori Project. Jalankan baris ini kalau tabel events SUDAH ada:
+-- alter table public.events drop constraint if exists events_category_check;
+-- alter table public.events add constraint events_category_check check (category in ('MC','Moderator','Committee','Project'));

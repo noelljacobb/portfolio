@@ -1,21 +1,28 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
-const C = ['#3B82F6', '#2DD4BF', '#E2E8F0', '#EF4444']
-const anim = { pathLength: [0, 1, 1, 0], opacity: [0, 1, 1, 0] } as never
-const base = { fill: 'none', strokeWidth: 7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
-const tr = (i: number) => ({ duration: 1.6, delay: i * 0.18, repeat: 1, times: [0, 0.45, 0.75, 1], ease: 'easeInOut' as const })
+const start = { pathLength: 0 } as never
+const draw = { pathLength: 1 } as never
+const ease = [0.76, 0, 0.24, 1] as [number, number, number, number]
 
+// Monogram N tergambar, lalu dua panel gelap terbuka seperti tirai panggung
 export default function Preloader({ onDone }: { onDone: () => void }) {
-  useEffect(() => { const id = setTimeout(onDone, 3800); return () => clearTimeout(id) }, [onDone])
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    const a = setTimeout(() => setOpen(true), 1300)
+    const b = setTimeout(onDone, 2300)
+    return () => { clearTimeout(a); clearTimeout(b) }
+  }, [onDone])
   return (
-    <motion.div className="fixed inset-0 z-[100] grid place-items-center bg-black" exit={{ opacity: 0 }} transition={{ duration: 0.6 }} aria-hidden>
-      <svg viewBox="0 0 280 90" className="w-64 sm:w-80" style={{ filter: 'drop-shadow(0 0 6px rgba(59,130,246,.45))' }}>
-        <motion.path d="M10 80V10L50 80V10" stroke={C[0]} {...base} animate={anim} transition={tr(0)} />
-        <motion.ellipse cx="105" cy="45" rx="26" ry="35" stroke={C[1]} {...base} animate={anim} transition={tr(1)} />
-        <motion.path d="M200 10H165V80H200M165 45H193" stroke={C[2]} {...base} animate={anim} transition={tr(2)} />
-        <motion.path d="M225 10V80H262" stroke={C[3]} {...base} animate={anim} transition={tr(3)} />
-      </svg>
-    </motion.div>
+    <div className="pointer-events-none fixed inset-0 z-[100] flex" aria-hidden="true">
+      <motion.div className="h-full w-1/2 bg-black" animate={{ x: open ? '-100%' : '0%' }} transition={{ duration: 0.8, ease }} />
+      <motion.div className="h-full w-1/2 bg-black" animate={{ x: open ? '100%' : '0%' }} transition={{ duration: 0.8, ease }} />
+      <div className="absolute inset-0 grid place-items-center">
+        <motion.svg viewBox="0 0 60 70" className="w-12" animate={{ opacity: open ? 0 : 1 }} transition={{ duration: 0.3 }}>
+          <motion.path d="M8 62V8L52 62V8" fill="none" stroke="#3B82F6" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"
+            initial={start} animate={draw} transition={{ duration: 1, ease: 'easeInOut' }} />
+        </motion.svg>
+      </div>
+    </div>
   )
 }
